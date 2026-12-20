@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS-SIM // Modern Naval Warfare Tactical Command</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Command Bar -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-title">AEGIS-SIM</span>
+        <span class="brand-sub">TACTICAL CIC</span>
+      </div>
+
+      <div class="top-group">
+        <select id="scenarioSelect" title="Select Scenario"></select>
+        <button id="btnReloadScenario" class="btn btn-sm">RESET</button>
+      </div>
+
+      <div class="top-group time-controls">
+        <button id="btnPause" class="btn btn-sm btn-accent">PAUSE</button>
+        <button class="btn btn-sm speed-btn" data-speed="1">1×</button>
+        <button class="btn btn-sm speed-btn" data-speed="2">2×</button>
+        <button class="btn btn-sm speed-btn" data-speed="5">5×</button>
+        <button class="btn btn-sm speed-btn" data-speed="10">10×</button>
+        <button class="btn btn-sm speed-btn" data-speed="25">25×</button>
+        <button class="btn btn-sm speed-btn" data-speed="50">50×</button>
+        <span id="simClock" class="clock">00:00:00</span>
+      </div>
+
+      <div class="top-group status-chips">
+        <span class="chip chip-blue">BLUE <strong id="scoreBlue">0</strong></span>
+        <span class="chip chip-red">RED <strong id="scoreRed">0</strong></span>
+        <span class="chip chip-amber">COP <strong id="scoreTracks">0</strong></span>
+        <span class="chip chip-muted" id="statusBadge">ACTIVE</span>
+      </div>
+    </header>
+
+    <!-- Main Three-Pane CIC Layout -->
+    <main id="workspace">
+      <!-- Left Sidebar: Order of Battle + Tactical Overlays -->
+      <aside id="leftPanel" class="panel">
+        <div class="panel-section">
+          <div class="section-title">FLEET EMCON</div>
+          <div class="btn-row">
+            <button class="btn btn-xs fleet-emcon" data-emcon="SILENT">SILENT</button>
+            <button class="btn btn-xs fleet-emcon" data-emcon="REDUCED">REDUCED</button>
+            <button class="btn btn-xs fleet-emcon" data-emcon="ACTIVE">ACTIVE</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">TACTICAL OVERLAYS</div>
+          <div class="toggle-grid">
+            <label><input type="checkbox" id="chkRadar" checked /> Radar Rings</label>
+            <label><input type="checkbox" id="chkSonar" checked /> Sonar Rings</label>
+            <label><input type="checkbox" id="chkWeapons" /> Weapon Arcs</label>
+            <label><input type="checkbox" id="chkLinks" checked /> Link 16 / CEC</label>
+            <label><input type="checkbox" id="chkLabels" checked /> Labels</label>
+            <label><input type="checkbox" id="chkTruth" /> Truth View</label>
+          </div>
+        </div>
+
+        <div class="panel-section env-box">
+          <div class="section-title">OCEAN / ENV</div>
+          <div id="envReadout" class="env-grid"></div>
+        </div>
+
+        <div class="panel-section flex-grow">
+          <div class="section-title">ORDER OF BATTLE</div>
+          <div id="oobList" class="scroll-list"></div>
+        </div>
+
+        <div class="panel-section tracks-section">
+          <div class="section-title">COP TRACKS</div>
+          <div id="trackList" class="scroll-list"></div>
+        </div>
+      </aside>
+
+      <!-- Center: 2D Tactical Command Canvas -->
+      <section id="mapContainer">
+        <canvas id="tacticalCanvas"></canvas>
+        <div id="mapHudTop">
+          <span id="scenarioTitle">Loading...</span>
+          <span id="fireBanner" class="fire-banner hidden">SELECT TARGET TRACK ON MAP (ESC TO CANCEL)</span>
+        </div>
+        <div id="mapHudBottom">
+          <span id="cursorReadout">X: 0.0 NM | Y: 0.0 NM | BRG: --- | RNG: ---</span>
+          <span class="hint">Left-Click: Select · Right-Click: Move/Waypoint (Shift=Add) · Drag: Pan · Scroll: Zoom</span>
+          <button id="btnCenterMap" class="btn btn-xs">CENTER</button>
+        </div>
+        <div id="outcomeOverlay" class="outcome-overlay hidden">
+          <div class="outcome-card">
+            <div id="outcomeTitle" class="outcome-title">VICTORY</div>
+            <p id="outcomeDesc"></p>
+            <button id="btnOutcomeRestart" class="btn btn-accent">RESTART SCENARIO</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Unit/Track Inspector + Event Log -->
+      <aside id="rightPanel" class="panel">
+        <div class="panel-section inspector-section">
+          <div class="section-title">TACTICAL INSPECTOR</div>
+          <div id="inspectorBody" class="inspector-body">
+            <div class="empty-state">Select a friendly unit or COP track to inspect sensors, software systems, weapons, and orders.</div>
+          </div>
+        </div>
+
+        <div class="panel-section log-section">
+          <div class="section-title">
+            <span>COMBAT LOG</span>
+            <span id="connStatus" class="conn-dot">LIVE</span>
+          </div>
+          <div id="eventLog" class="event-log"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "id": "sub_hunt",
+  "name": "Silent Abyss (ASW Hunt)",
+  "description": "Two Blue frigates, a corvette, and an MH-60R ASW helicopter search below the thermocline to locate and neutralize an enemy SSN and AIP diesel submarine.",
+  "area_radius_nm": 90,
+  "environment": {
+    "sea_state": 2,
+    "wind_kts": 9,
+    "visibility_nm": 15,
+    "ducting_bonus": 1.0,
+    "thermocline_depth_ft": -260,
+    "thermocline_attenuation_db": 22.0,
+    "water_depth_ft": -2400,
+    "ambient_noise_db": 61.0
+  },
+  "units": [
+    {
+      "id": "blue_ffg_1",
+      "name": "FFG-62 Constellation",
+      "side": "BLUE",
+      "platform_id": "frigate",
+      "x_nm": -28,
+      "y_nm": 10,
+      "heading_deg": 90,
+      "speed_kts": 12,
+      "emcon": "REDUCED",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    },
+    {
+      "id": "blue_ffg_2",
+      "name": "FFG-64 Chesapeake",
+      "side": "BLUE",
+      "platform_id": "frigate",
+      "x_nm": -28,
+      "y_nm": -12,
+      "heading_deg": 90,
+      "speed_kts": 12,
+      "emcon": "REDUCED",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    },
+    {
+      "id": "blue_ffl_1",
+      "name": "FFL-09 Kestrel",
+      "side": "BLUE",
+      "platform_id": "corvette",
+      "x_nm": -16,
+      "y_nm": 0,
+      "heading_deg": 90,
+      "speed_kts": 14,
+      "emcon": "ACTIVE",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    },
+    {
+      "id": "blue_helo_1",
+      "name": "Seahawk-1 (MH-60R)",
+      "side": "BLUE",
+      "platform_id": "asw_helo",
+      "x_nm": -5,
+      "y_nm": 14,
+      "alt_ft": 350,
+      "heading_deg": 110,
+      "speed_kts": 85,
+      "emcon": "REDUCED",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    },
+    {
+      "id": "red_ssn_1",
+      "name": "SSN-971 Akula-II",
+      "side": "RED",
+      "platform_id": "ssn",
+      "x_nm": 22,
+      "y_nm": -14,
+      "alt_ft": -560,
+      "heading_deg": 295,
+      "speed_kts": 10,
+      "emcon": "SILENT",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    },
+    {
+      "id": "red_ssk_1",
+      "name": "SSK-039B Yuan",
+      "side": "RED",
+      "platform_id": "ssk",
+      "x_nm": 10,
+      "y_nm": 16,
+      "alt_ft": -410,
+      "heading_deg": 220,
+      "speed_kts": 5,
+      "emcon": "SILENT",
+      "wra": "FREE",
+      "cms_mode": "AUTO"
+    }
+  ]
+}
